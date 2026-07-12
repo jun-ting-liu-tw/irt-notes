@@ -1,0 +1,156 @@
+---
+title: "IRT_Ch1_exercise"
+author: "Tim Liu"
+date: "2025-07-23"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Ch1 exercise
+
+```{r cars}
+iccplot = function(b,a){
+  par(lab=c(7,3,3))
+  theta = seq(-3,3,.1)
+  p = 1/(1+exp(-a*(theta-b)))
+  plot(theta, p , type="l", xlim=c(-3,3),ylim = c(0,1),
+       xlab ="Ability", ylab = "Probability of correct response")
+}
+#b = difficulty; a = discrimination
+
+bveryeasy = -2.625
+beasy = -1.5
+bmedium = 0
+bhard = 1.5
+bveryhard = 2.625
+
+anone = 0
+alow = 0.4
+amoderate = 1
+ahigh = 2.1
+aperfect = 999
+```
+
+```{r}
+iccplot(b = 0,a = 1)
+```
+
+
+## 1
+
+### (a)
+
+Use the function iccplot to plot an item characteristic curve of an item
+with easy item difficulty and high item discrimination.
+
+```{r}
+iccplot(b = beasy, a = ahigh )
+```
+
+### (b) 
+From the graph it can be seen that the probability of correct response will be rather high over most of the ability scale. The item characteristic curve will be steep in the lower part of the ability scale.
+
+```{r}
+#fixed item difficulty
+iccplot(b = beasy, a = ahigh)
+par(new = T)
+iccplot(b = beasy, a = amoderate)
+par(new = T)
+iccplot(b = beasy, a = alow)
+par(new = T)
+iccplot(b = beasy, a = anone)
+```
+
+```{r}
+#fixed item discrimination
+iccplot(b = beasy, a = ahigh)
+par(new = T)
+iccplot(b = bveryeasy, a = ahigh)
+par(new = T)
+iccplot(b = bmedium, a = ahigh)
+par(new = T)
+iccplot(b = bhard, a = ahigh)
+par(new = T)
+iccplot(b = bveryhard, a = ahigh)
+```
+
+
+## 2
+
+### (a)
+
+Use the function iccplot to plot an item characteristic curve of an item with hard item difficulty and low item discrimination.
+
+```{r}
+iccplot(b = bhard, a=alow)
+```
+
+## 3. 
+
+### (a)
+
+An item with medium item difficulty and low item discrimination is to beplotted.
+
+```{r}
+iccplot(b = bmedium, a = alow)
+```
+
+## 4.
+
+### (a).
+
+Use the function iccplot to plot an item characteristic curve of an item
+with medium item difficulty and moderate item discrimination.
+
+```{r}
+iccplot(b = bhard, a = amoderate)
+```
+
+### (e)
+
+```{r}
+iccplot(b = bhard, a = amoderate)
+par(new = T)
+iccplot(b = bmedium, a =anone)
+par(new = T)
+iccplot(b= bmedium, a = alow)
+par(new = T)
+iccplot(b = bmedium, a = ahigh)
+par(new = T)
+iccplot(b = bmedium, aperfect)
+```
+
+## 5.
+
+### (a).
+
+Use the function iccplot to plot an item characteristic curve of an item
+with very easy item difficulty and moderate item discrimination.
+
+```{r}
+iccplot(b = beasy, a = amoderate)
+```
+
+### (e)
+
+Now repeat steps a through d several times using items with moderate item discrimination and item difficulty levels of your choice (e.g., easy, medium, hard, very hard).
+
+```{r}
+iccplot(b = beasy, a =amoderate)
+par(new = T)
+iccplot(b = bmedium, a =amoderate)
+par(new = T)
+iccplot(b = bhard, a =amoderate)
+par(new = T)
+iccplot(b = bveryhard, a =amoderate)
+par(new = T)
+```
+
